@@ -1,0 +1,159 @@
+{
+	"dependencies": {
+		"electron-updater": "^6.8.12",
+		"systeminformation": "^6.5.1",
+		"yt-dlp-wrap-plus": "^3.0.0"
+	},
+	"name": "red-downloder",
+	"version": "4.3.1",
+	"main": "main.js",
+	"scripts": {
+		"start": "node scripts/electron-dev.js .",
+		"test": "playwright test",
+		"test:ffmpeg": "node tests/ffmpeg-integration.js",
+		"dist": "electron-builder",
+		"debug": "node scripts/electron-dev.js --inspect=5858 .",
+		"windows": "electron-builder -w",
+		"windows:portable": "electron-builder -w --dir -c.win.target=zip",
+		"appx-test": "powershell -ExecutionPolicy Bypass -File ./test-appx.ps1",
+		"linux": "electron-builder -l",
+		"mac": "electron-builder -m",
+		"gh-windows": "electron-builder -w --publish=always",
+		"gh-windows-arm64": "electron-builder -w --arm64 -c.win.artifactName=\"${productName}_Win_arm64.${ext}\" --publish=never",
+		"gh-linux": "node scripts/linux-release.js x64 --publish=always",
+		"gh-linux-arm64": "node scripts/linux-release.js arm64 --publish=always",
+		"gh-mac": "electron-builder -m --publish=always"
+	},
+	"author": {
+		"name": "Andrew",
+		"email": "aandrew.me@pm.me"
+	},
+	"publish": {
+		"provider": "github",
+		"owner": "mohamedredhate",
+		"repo": "RED-Downloader",
+		"private": false
+	},
+	"license": "GPL-3.0",
+	"description": "Download videos and audios from YouTube and many other sites",
+	"devDependencies": {
+		"@electron/fuses": "^1.8.0",
+		"@playwright/test": "^1.45.0",
+		"electron": "^45.7.0",
+		"electron-builder": "^26.15.7",
+		"typescript": "^7.0.2"
+	},
+	"build": {
+		"electronFuses": {
+			"enableCookieEncryption": true
+		},
+		"productName": "RED Downloader",
+		"appId": "io.github.aandrew_me.ytdn",
+		"copyright": "Copyright © Andrew",
+		"artifactName": "${productName}.${ext}",
+		"files": [
+			"./resources/**/*",
+			"main.js",
+			"preload.js",
+			"./html/**/*",
+			"./resources/**/*",
+			"./public/**/*",
+			"package.json",
+			"./assets/**/*",
+			"./src/*.js",
+			"./src/*.cjs",
+			"./ffmpeg/**/*",
+			"!ffmpeg.patch",
+			"translations"
+		],
+		"electronLanguages": [
+			"en-US"
+		],
+		"mac": {
+			"category": "Utility",
+			"target": [
+				"zip",
+				"dmg"
+			],
+			"artifactName": "${productName}_Mac_${arch}.${ext}"
+		},
+		"dmg": {
+			"contents": [
+				{
+					"x": 130,
+					"y": 220
+				},
+				{
+					"x": 410,
+					"y": 220,
+					"type": "link",
+					"path": "/Applications"
+				}
+			],
+			"sign": false
+		},
+		"asar": false,
+		"directories": {
+			"buildResources": "resources",
+			"output": "release"
+		},
+		"toolsets": {
+			"appimage": "1.0.3",
+			"winCodeSign": "1.1.0"
+		},
+		"linux": {
+			"target": [
+				"Appimage",
+				"snap",
+				"rpm",
+				"zip",
+				"deb"
+			],
+			"category": "AudioVideo",
+			"artifactName": "${productName}_Linux.${ext}"
+		},
+		"snapcraft": {
+			"base": "core24",
+			"core24": {
+				"grade": "stable",
+				"useLXD": true,
+				"plugs": [
+					"home",
+					"network",
+					"browser-support",
+					"audio-playback",
+					"unity7"
+				]
+			}
+		},
+		"win": {
+			"icon": "resources/icon.ico",
+			"target": [
+				"nsis",
+				"msi",
+				"zip"
+			],
+			"artifactName": "${productName}_Win.${ext}"
+		},
+		"nsis": {
+			"allowToChangeInstallationDirectory": true,
+			"oneClick": false,
+			"deleteAppDataOnUninstall": true,
+			"license": "./LICENSE.rtf"
+		},
+		"msi": {
+			"oneClick": true,
+			"createDesktopShortcut": true,
+			"createStartMenuShortcut": true,
+			"shortcutName": "RED Downloader"
+		},
+		"appx": {
+			"publisher": "CN=E2D3E7B6-04EB-4CC9-857E-F24A66539745",
+			"publisherDisplayName": "aandrew-me",
+			"identityName": "aandrew-me.YTDownloaderPlus",
+			"applicationId": "YTDownloaderPlus",
+			"displayName": "RED Downloader",
+			"backgroundColor": "transparent"
+		}
+	}
+}

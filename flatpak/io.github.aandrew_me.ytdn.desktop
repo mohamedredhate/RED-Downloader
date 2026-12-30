@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=RED Downloader
+Comment=Save videos and audio
+Exec=run.sh
+Type=Application
+Icon=io.github.aandrew_me.ytdn
+Categories=AudioVideo;
